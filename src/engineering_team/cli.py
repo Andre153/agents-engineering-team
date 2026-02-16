@@ -4,8 +4,10 @@ import typer
 from rich.console import Console
 
 from . import __version__
+from .commands.clone import clone_command
 from .commands.init import init_command
 from .commands.list import list_command
+from .commands.scaffold import scaffold_command
 from .commands.status import status_command
 from .commands.sync import sync_command
 
@@ -44,6 +46,8 @@ app.command(name="init")(init_command)
 app.command(name="sync")(sync_command)
 app.command(name="list")(list_command)
 app.command(name="status")(status_command)
+app.command(name="scaffold")(scaffold_command)
+app.command(name="clone")(clone_command)
 
 
 if __name__ == "__main__":

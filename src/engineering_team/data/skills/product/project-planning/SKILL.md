@@ -34,7 +34,7 @@ Do **not** create a project plan for:
 Place project plans at the repository root:
 
 ```
-projects/
+plans/
 └── <project-name>/
     ├── summary.md
     ├── phase-1.md
@@ -49,7 +49,7 @@ Naming rules:
 
 ## Creating a Project Plan
 
-1. **Create the project directory** at `projects/<project-name>/`
+1. **Create the project directory** at `plans/<project-name>/`
 2. **Write `summary.md`** using the [summary template](assets/summary-template.md) — define the goal, scope, phases, risks, and key decisions
 3. **Write `phase-N.md` files** for each phase using the [phase template](assets/phase-template.md) — define the objective, tasks, acceptance criteria, and dependencies
 
@@ -94,7 +94,7 @@ Add annotations inline when a task is in progress or blocked:
 
 A minimal project for adding user authentication:
 
-**`projects/user-auth/summary.md`:**
+**`plans/user-auth/summary.md`:**
 
 ```markdown
 # User Authentication
@@ -132,7 +132,7 @@ Add email/password authentication so users can create accounts and log in.
 | Session fixation | High | Regenerate session ID on login |
 ```
 
-**`projects/user-auth/phase-1.md`:**
+**`plans/user-auth/phase-1.md`:**
 
 ```markdown
 # Phase 1: Data Model and Auth Logic

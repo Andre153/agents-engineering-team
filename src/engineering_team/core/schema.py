@@ -64,3 +64,17 @@ class Registry(BaseModel):
         for category in self.categories:
             skills.extend(category.skills)
         return skills
+
+
+class AppEntry(BaseModel):
+    """A repository entry in apps.yaml."""
+
+    url: str
+    branch: Optional[str] = None
+    name: Optional[str] = None
+
+
+class AppsConfig(BaseModel):
+    """Schema for apps.yaml."""
+
+    apps: List[AppEntry] = Field(default_factory=list)

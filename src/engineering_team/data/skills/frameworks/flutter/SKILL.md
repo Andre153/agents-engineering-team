@@ -13,6 +13,7 @@ description: "Flutter development with Material Design, BLoC/Cubit state managem
 | Navigation and routing (GoRouter) | See [routing.md](references/routing.md) |
 | Material Design (theming, components, responsive) | See [material-design.md](references/material-design.md) |
 | Testing (widget, Cubit, integration) | See [testing.md](references/testing.md) |
+| Data layer (repositories, data sources, models) | See [repository-pattern.md](references/repository-pattern.md) |
 | Analysis options template | See [assets/analysis_options.yaml](assets/analysis_options.yaml) |
 
 ## Core Stack
@@ -167,6 +168,23 @@ context.goNamed('user', pathParameters: {'id': '123'});
 context.pop();
 ```
 
+## Data Layer: Repositories
+
+All remote data operations go through repositories. Cubits never import data source packages directly.
+
+```
+Cubit → Repository (abstract) → RemoteDataSource (Firestore)
+                               → LocalDataSource (cache)
+```
+
+**Key rules:**
+- Cubits depend on abstract `Repository` — never on `cloud_firestore` or data source implementations
+- Repositories catch **exceptions** from data sources and throw **failures** to cubits
+- Models handle Firestore serialization (`fromFirestore` / `toFirestore`) and map to/from domain entities
+- Cache reads are used as fallback when remote calls fail
+
+See [repository-pattern.md](references/repository-pattern.md) for full implementation patterns, CRUD examples, caching strategy, real-time streams, and testing.
+
 ## Material Design 3
 
 ### Theme Setup
@@ -210,6 +228,7 @@ dependencies:
   flutter_bloc: ^8.1.3
   equatable: ^2.0.5
   go_router: ^13.0.0
+  cloud_firestore: ^5.6.0
 
 dev_dependencies:
   bloc_test: ^9.1.5
@@ -222,6 +241,9 @@ dev_dependencies:
 - `FeatureNameCubit` for Cubits
 - `FeatureNameState` for states
 - `FeatureNamePage` for full-screen widgets
+- `FeatureNameRepository` / `FeatureNameRepositoryImpl` for repositories
+- `FeatureNameRemoteDataSource` / `FeatureNameLocalDataSource` for data sources
+- `FeatureNameModel` for data models
 - `feature_name.dart` for files
 
 ### Widget Guidelines

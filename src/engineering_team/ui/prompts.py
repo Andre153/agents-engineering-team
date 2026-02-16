@@ -25,6 +25,18 @@ CUSTOM_STYLE = Style(
 )
 
 
+def prompt_project_name() -> str:
+    """Prompt user for a project name."""
+    name = questionary.text(
+        "Project name:",
+        style=CUSTOM_STYLE,
+        validate=lambda val: len(val.strip()) > 0 or "Project name cannot be empty",
+    ).ask()
+    if name is None:
+        raise KeyboardInterrupt
+    return name.strip()
+
+
 def confirm_reconfigure() -> bool:
     """Ask user if they want to reconfigure existing installation."""
     return questionary.confirm(
